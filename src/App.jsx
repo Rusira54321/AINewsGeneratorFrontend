@@ -34,7 +34,7 @@ function App() {
     setGeneratedPdf(null)
 
     try {
-      const response = await axios.post('/api/generate-news', {
+      const response = await axios.post('https://ainewsbackend.onrender.com/generate-news', {
         topic: topic.trim(),
         current_year: currentYear
       })
@@ -53,7 +53,7 @@ function App() {
 
   const downloadPdf = async (filename) => {
     try {
-      const response = await axios.get(`/api/download-pdf/${filename}`, {
+      const response = await axios.get(`https://ainewsbackend.onrender.com/download-pdf/${filename}`, {
         responseType: 'blob'
       })
       
