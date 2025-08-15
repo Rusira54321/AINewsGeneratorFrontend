@@ -7,14 +7,12 @@ import {
   CheckCircle, 
   AlertCircle,
   Sparkles,
-  Globe,
-  Calendar
+  Globe
 } from 'lucide-react'
 import './App.css'
 
 function App() {
   const [topic, setTopic] = useState('')
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear().toString())
   const [isGenerating, setIsGenerating] = useState(false)
   const [generatedPdf, setGeneratedPdf] = useState(null)
   const [error, setError] = useState('')
@@ -35,8 +33,7 @@ function App() {
 
     try {
       const response = await axios.post('https://ainewsbackend.onrender.com/generate-news', {
-        topic: topic.trim(),
-        current_year: currentYear
+        topic: topic.trim()
       })
 
       setStatus('News generated successfully!')
@@ -110,20 +107,7 @@ function App() {
                 />
               </div>
               
-              <div className="form-group">
-                <label htmlFor="currentYear">
-                  <Calendar className="input-icon" />
-                  Current Year
-                </label>
-                <input
-                  type="text"
-                  id="currentYear"
-                  value={currentYear}
-                  onChange={(e) => setCurrentYear(e.target.value)}
-                  disabled={isGenerating}
-                />
-              </div>
-
+              
               <button 
                 type="submit" 
                 disabled={isGenerating || !topic.trim()}
